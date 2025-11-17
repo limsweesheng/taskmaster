@@ -1,0 +1,95 @@
+<ion-content class="ion-padding">
+
+  <div class="login-container fade-in">
+
+    <!-- App Title -->
+    <h1 class="app-title">TaskMaster</h1>
+    <p class="subtitle">Welcome back! Please sign in.</p>
+
+    <!-- Login Form Card -->
+    <ion-card>
+      <ion-card-content>
+
+        <ion-item lines="full">
+          <ion-icon slot="start" name="mail-outline"></ion-icon>
+          <ion-input 
+            placeholder="Email" 
+            [(ngModel)]="email"
+            type="email">
+          </ion-input>
+        </ion-item>
+
+        <ion-item lines="full" style="margin-top: 10px;">
+          <ion-icon slot="start" name="lock-closed-outline"></ion-icon>
+          <ion-input 
+            placeholder="Password" 
+            type="password"
+            [(ngModel)]="password">
+          </ion-input>
+        </ion-item>
+
+        <!-- Login Button -->
+        <ion-button 
+          expand="block" 
+          style="margin-top: 20px;" 
+          (click)="login()"
+          [disabled]="isLoading">
+
+          <ion-spinner *ngIf="isLoading"></ion-spinner>
+          <span *ngIf="!isLoading">Login</span>
+
+        </ion-button>
+
+      </ion-card-content>
+    </ion-card>
+
+    <p class="register-text">
+      No account?
+      <a (click)="goRegister()">Register here</a>
+    </p>
+
+  </div>
+
+</ion-content>
+
+<style>
+  .login-container {
+    max-width: 400px;
+    margin: auto;
+    margin-top: 40px;
+    text-align: center;
+  }
+
+  .app-title {
+    font-size: 34px;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    color: var(--ion-color-medium);
+    margin-bottom: 20px;
+  }
+
+  .register-text {
+    margin-top: 15px;
+    font-size: 14px;
+    color: var(--ion-color-medium);
+  }
+
+  a {
+    cursor: pointer;
+    color: var(--ion-color-primary);
+    font-weight: 600;
+  }
+
+  .fade-in {
+    animation: fadeIn 0.5s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>

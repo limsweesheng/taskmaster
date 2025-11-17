@@ -1,0 +1,54 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>My Tasks</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="openAddModal()">Add</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <!-- ⭐ LOADING STATE -->
+  <div *ngIf="isLoading" class="ion-padding ion-text-center" style="margin-top: 40px;">
+    <ion-spinner></ion-spinner>
+
+    <!-- Skeleton list -->
+    <ion-list>
+      <ion-item *ngFor="let s of [1,2,3,4]">
+        <ion-skeleton-text animated style="width: 80%"></ion-skeleton-text>
+      </ion-item>
+    </ion-list>
+  </div>
+
+  <!-- ⭐ LOADED TASK LIST -->
+  <ion-list *ngIf="!isLoading">
+
+    <ion-item 
+      *ngFor="let task of tasks"
+      (click)="openTaskDetails(task)"
+      detail="true">
+
+      <ion-checkbox 
+        slot="start"
+        [checked]="task.completed"
+        (ionChange)="toggleComplete(task)">
+      </ion-checkbox>
+
+      <ion-label>
+        <h2>{{ task.title }}</h2>
+        <p>{{ task.description }}</p>
+      </ion-label>
+
+      <!-- Delete Button -->
+      <ion-button 
+        color="danger" 
+        fill="clear"
+        (click)="deleteTask(task); $event.stopPropagation()">
+        Delete
+      </ion-button>
+
+    </ion-item>
+
+  </ion-list>
+</ion-content>

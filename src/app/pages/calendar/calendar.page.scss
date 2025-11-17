@@ -1,0 +1,68 @@
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+
+  h2 {
+    font-weight: 600;
+  }
+}
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-weight: 600;
+  color: var(--ion-color-medium);
+  margin-bottom: 10px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.day-cell {
+  width: 100%;
+  height: 55px;
+  background: var(--ion-color-light);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.day-cell:hover {
+  transform: scale(1.06);
+  background: var(--ion-color-light-tint);
+}
+
+.day-cell.selected {
+  background: var(--ion-color-primary);
+  color: white;
+  font-weight: bold;
+  transform: scale(1.05);
+}
+
+.day-cell.has-task:not(.selected) {
+  background: var(--ion-color-primary-tint);
+  color: var(--ion-color-dark);
+}
+
+.task-dot {
+  position: absolute;
+  bottom: 6px;
+  width: 6px;
+  height: 6px;
+  background: var(--ion-color-danger);
+  border-radius: 50%;
+}
+
+.week-row {
+  display: contents;
+}

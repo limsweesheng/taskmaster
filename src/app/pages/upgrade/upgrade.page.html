@@ -1,0 +1,83 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Upgrade to Pro</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- ⭐ Premium Header -->
+  <div class="ion-text-center" style="margin-top: 20px;">
+    <ion-icon name="sparkles-outline" style="font-size: 70px; color: var(--ion-color-primary);"></ion-icon>
+    <h1 style="font-weight: 700; margin-top: 10px;">Go Pro</h1>
+    <p style="color: var(--ion-color-medium); font-size: 16px;">
+      Unlock all premium features to enhance your productivity.
+    </p>
+  </div>
+
+  <!-- ⭐ Feature List Card -->
+  <ion-card style="margin-top: 25px;">
+
+    <ion-card-header>
+      <ion-card-title>What You Get</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <ion-item lines="none">
+        <ion-icon name="analytics-outline" slot="start" color="primary"></ion-icon>
+        <ion-label>Advanced Analytics</ion-label>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-icon name="checkmark-done-circle-outline" slot="start" color="primary"></ion-icon>
+        <ion-label>Unlimited Tasks</ion-label>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-icon name="remove-circle-outline" slot="start" color="primary"></ion-icon>
+        <ion-label>No Advertisements</ion-label>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-icon name="lock-open-outline" slot="start" color="primary"></ion-icon>
+        <ion-label>All Future Features</ion-label>
+      </ion-item>
+
+    </ion-card-content>
+  </ion-card>
+
+  <!-- ⭐ Upgrade Button -->
+  <ion-button 
+    expand="block" 
+    color="primary" 
+    style="margin-top: 20px;"
+    (click)="upgrade()"
+    [disabled]="isProcessing">
+
+    <ion-spinner *ngIf="isProcessing" name="dots"></ion-spinner>
+    <span *ngIf="!isProcessing">Upgrade to Pro (Simulated)</span>
+
+  </ion-button>
+
+  <!-- ⭐ Restore Purchase -->
+  <ion-button 
+    expand="block"
+    fill="outline"
+    style="margin-top: 10px;"
+    (click)="restore()">
+
+    Restore Purchase
+  </ion-button>
+
+  <!-- ⭐ Testing button (instructor-friendly) -->
+  <ion-button 
+    expand="block" 
+    fill="clear" 
+    color="danger"
+    style="margin-top: 10px;"
+    (click)="resetFlag()">
+    Reset Pro (Testing)
+  </ion-button>
+
+</ion-content>

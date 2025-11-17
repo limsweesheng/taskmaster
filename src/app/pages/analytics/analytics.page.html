@@ -1,0 +1,78 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Analytics</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ng-container *ngIf="isPro; else locked">
+
+    <!-- ⭐ PRO USERS – Loading -->
+    <div *ngIf="isLoadingAnalytics" class="ion-text-center" style="margin-top: 40px;">
+      <ion-spinner></ion-spinner>
+
+      <ion-list style="margin-top: 20px;">
+        <ion-item>
+          <ion-skeleton-text animated style="width: 70%"></ion-skeleton-text>
+        </ion-item>
+        <ion-item lines="none">
+          <ion-skeleton-text animated style="width: 100%; height: 200px;"></ion-skeleton-text>
+        </ion-item>
+        <ion-item lines="none">
+          <ion-skeleton-text animated style="width: 100%; height: 200px;"></ion-skeleton-text>
+        </ion-item>
+      </ion-list>
+    </div>
+
+    <!-- ⭐ Pro analytics -->
+    <div *ngIf="!isLoadingAnalytics" style="animation: fadeIn 0.4s;">
+      <p style="font-size: 16px; font-weight: 500;">
+        Total: {{ total }} • 
+        Completed: {{ completed }} • 
+        Completion: {{ completionRate }}%
+      </p>
+
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Task Completion Breakdown</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <canvas id="pieChart"></canvas>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card style="margin-top: 20px;">
+        <ion-card-header>
+          <ion-card-title>Tasks Created Per Month</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <canvas id="barChart"></canvas>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+  </ng-container>
+
+  <!-- ⭐ NON-PRO – LOCKED VIEW -->
+  <ng-template #locked>
+    <div class="ion-text-center" style="margin-top: 60px; padding: 20px;">
+      <ion-icon name="lock-closed-outline" style="font-size: 72px; color: var(--ion-color-medium);"></ion-icon>
+      <h2 style="margin-top: 20px;">Analytics is a Pro Feature</h2>
+      <p style="color: var(--ion-color-medium); font-size: 15px;">
+        Upgrade to unlock detailed charts, insights, and full data visualization.
+      </p>
+      <ion-button expand="block" color="primary" style="margin-top: 20px;" (click)="goToUpgrade()">
+        Upgrade to Pro
+      </ion-button>
+    </div>
+  </ng-template>
+
+</ion-content>
+
+<style>
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>

@@ -1,0 +1,50 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Pomodoro Timer</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Circular Timer Display -->
+  <div class="timer-container">
+    <div class="timer-circle">
+      <span class="timer-text">{{ formattedTime }}</span>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+
+    <ion-button expand="block" color="primary" (click)="start()" [disabled]="isRunning">
+      <ion-icon name="play-outline" slot="start"></ion-icon>
+      Start
+    </ion-button>
+
+    <ion-button expand="block" color="warning" (click)="pause()" [disabled]="!isRunning">
+      <ion-icon name="pause-outline" slot="start"></ion-icon>
+      Pause
+    </ion-button>
+
+    <ion-button expand="block" color="danger" (click)="reset()">
+      <ion-icon name="refresh-outline" slot="start"></ion-icon>
+      Reset
+    </ion-button>
+
+  </div>
+
+  <!-- Music toggle -->
+  <ion-card style="margin-top: 25px;">
+    <ion-card-header>
+      <ion-card-title>Background Music</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-item lines="none">
+        <ion-label>Play Lofi Music</ion-label>
+        <ion-toggle [(ngModel)]="playMusic" (ionChange)="toggleMusic()"></ion-toggle>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

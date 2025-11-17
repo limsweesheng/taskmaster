@@ -1,0 +1,74 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tasks"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Task Details</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- If task is missing (decode failed) -->
+  <div *ngIf="!task" class="ion-text-center" style="margin-top: 40px;">
+    <ion-icon name="alert-circle-outline" style="font-size: 70px; color: var(--ion-color-danger);"></ion-icon>
+    <h2>Task Not Found</h2>
+    <p>Unable to display this task.</p>
+  </div>
+
+  <!-- MAIN TASK CARD -->
+  <ion-card *ngIf="task" class="fade-in">
+
+    <ion-card-header>
+      <ion-card-title style="font-size: 22px; font-weight: 700;">
+        {{ task?.title }}
+      </ion-card-title>
+
+      <!-- Due date -->
+      <ion-card-subtitle *ngIf="task?.dueDate" style="margin-top: 8px;">
+        <ion-icon name="calendar-outline"></ion-icon>
+        Due: {{ task?.dueDate | date:'fullDate' }}
+      </ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <!-- Description -->
+      <div style="margin-top: 10px;">
+        <h3 style="font-weight: 600;">Description</h3>
+
+        <p *ngIf="task?.description" style="margin-top: 5px;">
+          {{ task.description }}
+        </p>
+
+        <p *ngIf="!task?.description" class="ion-text-muted" style="margin-top: 5px;">
+          No description provided.
+        </p>
+      </div>
+
+      <!-- Status Badge -->
+      <div style="margin-top: 20px;">
+        <h3 style="font-weight: 600;">Status</h3>
+
+        <ion-badge
+          [color]="task?.completed ? 'success' : 'warning'"
+          style="padding: 8px 14px; font-size: 14px; margin-top: 6px;">
+          {{ task?.completed ? 'Completed' : 'Pending' }}
+        </ion-badge>
+      </div>
+
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
+
+<style>
+  .fade-in {
+    animation: fadeIn 0.4s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>

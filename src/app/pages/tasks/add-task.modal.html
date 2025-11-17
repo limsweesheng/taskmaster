@@ -1,0 +1,81 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Add Task</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="close()">
+        Close
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding fade-in">
+
+  <ion-card>
+    <ion-card-content>
+
+      <!-- Task Title -->
+      <ion-item lines="full">
+        <ion-icon name="document-text-outline" slot="start"></ion-icon>
+        <ion-input 
+          placeholder="Task Title" 
+          [(ngModel)]="title">
+        </ion-input>
+      </ion-item>
+
+      <!-- Description -->
+      <ion-item lines="full" style="margin-top: 10px;">
+        <ion-icon name="create-outline" slot="start"></ion-icon>
+        <ion-textarea 
+          placeholder="Description"
+          autoGrow="true"
+          [(ngModel)]="description">
+        </ion-textarea>
+      </ion-item>
+
+      <!-- Due Date -->
+      <ion-item lines="full" style="margin-top: 10px;">
+        <ion-icon name="calendar-outline" slot="start"></ion-icon>
+        <ion-label position="floating">Due Date</ion-label>
+        <ion-datetime 
+          presentation="date"
+          [(ngModel)]="dueDate">
+        </ion-datetime>
+      </ion-item>
+
+      <!-- Save Button -->
+      <ion-button 
+        expand="block" 
+        style="margin-top: 20px;"
+        (click)="save()"
+        [disabled]="isSaving">
+
+        <ion-spinner *ngIf="isSaving"></ion-spinner>
+        <span *ngIf="!isSaving">Save</span>
+      </ion-button>
+
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
+
+<style>
+  ion-card {
+    border-radius: 16px;
+    padding: 5px;
+  }
+
+  ion-item ion-icon {
+    font-size: 22px;
+    color: var(--ion-color-primary);
+  }
+
+  .fade-in {
+    animation: fadeIn 0.35s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>

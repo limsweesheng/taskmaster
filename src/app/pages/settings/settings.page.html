@@ -1,0 +1,68 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Settings</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- ⭐ USER PROFILE CARD -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>User Profile</ion-card-title>
+      <ion-card-subtitle>Account Information</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p style="font-size: 16px;">
+        <strong>Email:</strong> {{ userEmail }}
+      </p>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- ⭐ DARK MODE TOGGLE -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Appearance</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-item>
+        <ion-label>Dark Mode</ion-label>
+        <ion-toggle [(ngModel)]="darkMode" (ionChange)="toggleDarkMode()"></ion-toggle>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- ⭐ CHANGE PASSWORD -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Change Password</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-item>
+        <ion-input
+          type="password"
+          placeholder="Enter new password"
+          [(ngModel)]="newPassword">
+        </ion-input>
+      </ion-item>
+
+      <ion-button expand="block" (click)="changePassword()" [disabled]="isChangingPassword">
+        <ion-spinner *ngIf="isChangingPassword" name="dots"></ion-spinner>
+        <span *ngIf="!isChangingPassword">Update Password</span>
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- ⭐ LOGOUT BUTTON -->
+  <ion-button 
+    expand="block" 
+    color="danger" 
+    style="margin-top: 20px;"
+    (click)="logout()">
+    Logout
+  </ion-button>
+
+</ion-content>

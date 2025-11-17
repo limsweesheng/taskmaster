@@ -1,0 +1,145 @@
+/* ───────────────────────────────────────────
+   Ionic Base Import
+──────────────────────────────────────────── */
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+
+/* ───────────────────────────────────────────
+   LIGHT THEME (DEFAULT)
+──────────────────────────────────────────── */
+:root {
+  --ion-background-color: #ffffff;
+  --ion-text-color: #000000;
+
+  --ion-card-background: #ffffff;
+  --ion-item-background: #ffffff;
+
+  --input-background: #ffffff;
+  --input-text-color: #000000;
+
+  --ion-color-primary: #005eff;
+  --ion-color-danger: #d9534f;
+
+  --calendar-cell-bg: #f2f2f2;
+  --calendar-text-color: #000;
+
+  --button-text-color: var(--ion-text-color);
+}
+
+
+/* ───────────────────────────────────────────
+   DARK MODE  (<html class="dark">)
+──────────────────────────────────────────── */
+:root.dark {
+  --ion-background-color: #121212;
+  --ion-text-color: #ffffff;
+
+  --ion-card-background: #1e1e1e;
+  --ion-item-background: #1e1e1e;
+
+  --input-background: #2a2a2a;
+  --input-text-color: #ffffff;
+
+  --ion-color-primary: #1e74ff;
+  --ion-color-danger: #ff4d4d;
+
+  --calendar-cell-bg: #222;
+  --calendar-text-color: #fff;
+
+  --button-text-color: #ffffff;
+}
+
+
+/* ───────────────────────────────────────────
+   GLOBAL COMPONENT FIXES
+──────────────────────────────────────────── */
+
+/* Content backgrounds */
+ion-content {
+  --background: var(--ion-background-color) !important;
+}
+
+/* Cards */
+ion-card {
+  background: var(--ion-card-background) !important;
+  color: var(--ion-text-color) !important;
+  border-radius: 12px;
+}
+ion-card-title,
+ion-card-subtitle {
+  color: var(--ion-text-color) !important;
+}
+
+/* Items */
+ion-item {
+  --background: var(--ion-item-background) !important;
+  --color: var(--ion-text-color) !important;
+}
+
+/* Labels and text */
+ion-label,
+ion-text {
+  color: var(--ion-text-color) !important;
+}
+
+/* Inputs */
+ion-input,
+ion-textarea {
+  --background: var(--input-background) !important;
+  --color: var(--input-text-color) !important;
+}
+input::placeholder {
+  color: var(--ion-text-color) !important;
+  opacity: 0.5;
+}
+
+/* Buttons (auto theme) */
+ion-button,
+ion-icon {
+  color: var(--button-text-color) !important;
+}
+
+
+/* ───────────────────────────────────────────
+   TABS — ALWAYS VISIBLE
+──────────────────────────────────────────── */
+ion-tab-bar {
+  --background: var(--ion-background-color) !important;
+  border-top: 1px solid rgba(100,100,100,0.2);
+}
+
+ion-tab-button {
+  --color: var(--ion-text-color) !important;
+  --color-selected: var(--ion-color-primary) !important;
+}
+
+
+/* ───────────────────────────────────────────
+   CALENDAR STYLING
+──────────────────────────────────────────── */
+.day-cell {
+  background: var(--calendar-cell-bg) !important;
+  color: var(--calendar-text-color) !important;
+  border-radius: 8px;
+  padding: 10px;
+  margin: 4px;
+}
+
+.day-cell.selected {
+  background: var(--ion-color-primary) !important;
+  color: white !important;
+  font-weight: bold;
+}
+
+.day-cell.has-task {
+  background: #ffd54f !important;
+  color: #000 !important;
+}

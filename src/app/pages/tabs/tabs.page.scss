@@ -1,0 +1,34 @@
+.custom-tab-bar {
+  --background: var(--ion-color-light, #f8f8f8);
+  border-top: 1px solid rgba(0,0,0,0.1);
+  padding-bottom: env(safe-area-inset-bottom);
+  height: 65px;
+}
+
+ion-tab-button {
+  transition: 0.2s ease;
+}
+
+ion-tab-button ion-icon {
+  font-size: 22px;
+}
+
+ion-tab-button.tab-selected {
+  color: var(--ion-color-primary);
+  font-weight: 600;
+}
+
+/* Highlight animation */
+ion-tab-button.tab-selected ion-icon {
+  transform: scale(1.2);
+}
+
+ion-tab-bar {
+  --color-selected: var(--ion-color-primary);
+  --color: var(--ion-color-medium);
+}
+
+/* Optional subtle hover effect */
+ion-tab-button:hover {
+  background: rgba(0,0,0,0.04);
+}

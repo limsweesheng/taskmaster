@@ -1,0 +1,91 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Calendar</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- ⭐ Month Navigation -->
+  <div class="calendar-header">
+    <ion-button fill="clear" (click)="prevMonth()">
+      <ion-icon name="chevron-back-outline"></ion-icon>
+    </ion-button>
+
+    <h2>{{ currentDate | date:'MMMM yyyy' }}</h2>
+
+    <ion-button fill="clear" (click)="nextMonth()">
+      <ion-icon name="chevron-forward-outline"></ion-icon>
+    </ion-button>
+  </div>
+
+  <!-- ⭐ Weekday Labels -->
+  <div class="weekdays">
+    <div *ngFor="let d of ['Sun','Mon','Tue','Wed','Thu','Fri','Sat']">{{ d }}</div>
+  </div>
+
+  <!-- ⭐ Calendar Grid -->
+  <div class="calendar-grid">
+    <div *ngFor="let week of weeks" class="week-row">
+
+      <div
+        *ngFor="let date of week"
+        class="day-cell"
+        [class.has-task]="hasTask(date)"
+        [class.selected]="selectedDate && date?.toDateString() === selectedDate?.toDateString()"
+        (click)="selectDate(date)"
+      >
+        <span *ngIf="date">{{ date.getDate() }}</span>
+
+        <!-- Task indicator (dot) -->
+        <div *ngIf="hasTask(date)" class="task-dot"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ⭐ TASKS ON SELECTED DATE -->
+  <ion-card *ngIf="selectedDate" style="margin-top: 20px;">
+    <ion-card-header>
+      <ion-card-title>Tasks on {{ selectedDate | date:'fullDate' }}</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <ion-list>
+        <ion-item *ngFor="let t of getTasksForSelectedDate()">
+          <ion-label>{{ t.title }}</ion-label>
+
+          <!-- Remind Me -->
+          <ion-button
+            slot="end"
+            color="primary"
+            fill="outline"
+            (click)="remindTask(t)"
+          >
+            <ion-icon name="alarm-outline" slot="start"></ion-icon>
+            Remind
+          </ion-button>
+        </ion-item>
+
+        <p *ngIf="getTasksForSelectedDate().length === 0"
+           class="ion-text-center" style="margin-top: 10px; color: var(--ion-color-medium);">
+          No tasks for this day.
+        </p>
+      </ion-list>
+
+      <!-- Share Button -->
+      <ion-button
+        *ngIf="getTasksForSelectedDate().length > 0"
+        expand="block"
+        color="secondary"
+        (click)="shareSelectedTasks()"
+      >
+        <ion-icon name="share-outline" slot="start"></ion-icon>
+        Share Tasks
+      </ion-button>
+
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
